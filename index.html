@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peace Butiq | Fashion, Style & You — Sunyani</title>
+  <meta name="description" content="Peace Butiq — fashion, style and you. Shop curated fashion in Sunyani, Ghana with local pickup and nationwide delivery." />
+  <link rel="icon" href="assets/images/logo.png" onerror="this.onerror=null;this.href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%231A1625%22/%3E%3Cpath d=%22M20 24h24l-2 24H22z%22 fill=%22%23FFD95A%22/%3E%3Cpath d=%22M26 24a6 6 0 0 1 12 0%22 fill=%22none%22 stroke=%22%23FFD95A%22 stroke-width=%224%22/%3E%3C/svg%3E'" />
+
+  <!-- Google Fonts: Bricolage Grotesque & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.css">
+
+  <!-- Tailwind configuration and custom styles -->
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    :root {
+      --ink:#0D0C0A; --ink-2:#1C1915; --muted:#655F73;
+      --paper:#FAF7F1; --paper-warm:#FAF7F1; --surface-tint:#FAF7F1;
+      --line:#E5DDD0; --line-dark:rgba(255,255,255,.12);
+      --plum:#1C1915; --plum-deep:#0D0C0A;
+      --brand:#0D0C0A; --brand-hover:#1C1915;
+      --gold:#C9A24B; --gold-hover:#B38C3A; --gold-ink:#17130B;
+      --r-xs:6px; --r-sm:10px; --r-md:14px; --r-pill:999px;
+      --shadow-xs:0 1px 2px rgba(26,22,37,.06);
+      --shadow-sm:0 8px 22px rgba(26,22,37,.08);
+    }
+
+    html { scroll-behavior:smooth; scroll-padding-top:96px; }
+    #catalog { scroll-margin-top:96px; }
+    body {
+      font-family:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      line-height:1.6;
+      background:var(--paper-warm);
+      color:var(--ink);
+    }
+    h1,h2,h3,h4,h5,h6,.font-display {
+      font-family:"Bricolage Grotesque","DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      letter-spacing:-0.02em;
+    }
+    h1,h2,h3,h4,h5,h6 { font-weight:700 !important; }
+    ::selection { background:var(--gold); color:var(--gold-ink); }
+    :focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:4px; }
+    * { -webkit-tap-highlight-color:transparent; }
+
+    .site-header { background:var(--paper) !important; border-color:var(--line) !important; box-shadow:none !important; }
+    .hero-surface { background:var(--plum) !important; }
+    .hero-surface::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:.03;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+    .hero-glow { display:none !important; }
+    .hero-trust { display:flex; align-items:center; justify-content:center; gap:8px; color:rgba(255,255,255,.7); font-size:14px; }
+    .hero-trust svg { width:14px; height:14px; color:var(--gold); flex:none; }
+    .hero-trust strong { color:var(--paper); font-weight:600; }
+    .hero-headline { font-size:clamp(40px,5.2vw,60px); line-height:1.02; letter-spacing:-0.035em; font-weight:700 !important; }
+    .hero-headline span { color:var(--gold) !important; }
+    .hero-copy { max-width:52ch; font-size:16.5px; line-height:1.65; color:rgba(255,255,255,.78) !important; }
+    .hero-copy strong { color:var(--paper); font-weight:600; }
+    .primary-cta { height:52px; padding:0 24px; background:var(--gold) !important; color:var(--gold-ink) !important; border-radius:10px; box-shadow:none !important; }
+    .primary-cta:hover { background:var(--gold-hover) !important; }
+    .secondary-cta { height:52px; padding:0 24px; background:transparent !important; border:1px solid rgba(255,255,255,.28) !important; color:var(--paper) !important; border-radius:10px; }
+    .secondary-cta:hover { background:rgba(255,255,255,.08) !important; }
+    .hero-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .hero-tile { background:var(--paper-warm) !important; border:1px solid var(--line) !important; border-radius:14px; padding:10px; box-shadow:none !important; }
+    .hero-tile-image { aspect-ratio:4/3; border-radius:10px; overflow:hidden; background:var(--surface-tint) !important; }
+    .hero-tile-image img { width:100%; height:100%; object-fit:cover; }
+    .hero-tile-caption { display:flex; align-items:center; gap:6px; padding:10px 4px 4px; color:var(--ink) !important; font-size:13px; font-weight:600; text-align:left; }
+    .hero-tile-caption i { color:var(--brand) !important; font-size:16px; }
+    .hero-bento { position:relative; }
+    .hero-ready .hero-left > *,
+    .hero-ready .hero-bento {
+      opacity:0;
+      transform:translateY(22px);
+    }
+    .hero-ready .hero-left > * { transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1); }
+    .hero-ready .hero-bento { transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1); }
+    .hero-ready.hero-animated .hero-left > *,
+    .hero-ready.hero-animated .hero-bento {
+      opacity:1;
+      transform:translateY(0);
+    }
+    .hero-ready.hero-animated .hero-left > *:nth-child(2) { transition-delay:.08s; }
+    .hero-ready.hero-animated .hero-left > *:nth-child(3) { transition-delay:.16s; }
+    .hero-ready.hero-animated .hero-left > *:nth-child(4) { transition-delay:.24s; }
+    .hero-ready.hero-animated .hero-bento {
+      transform:translateY(var(--hero-peek,0)) !important;
+      transition-delay:.12s;
+    }
+    .hero-bento { transform:translateY(var(--hero-peek,0)) !important; }
+    .reveal {
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1);
+      transition-delay:var(--reveal-delay,0ms);
+    }
+    .reveal-left { transform:translateX(-28px); }
+    .reveal-right { transform:translateX(28px); }
+    .reveal-scale { transform:translateY(22px) scale(.965); }
+    .reveal.is-visible {
+      opacity:1;
+      transform:translate(0) scale(1);
+    }
+    .peek-in {
+      opacity:0;
+      transform:translateY(18px) scale(.98);
+      transition:opacity .55s ease,transform .55s cubic-bezier(.16,1,.3,1);
+    }
+    .peek-in.is-visible { opacity:1; transform:none; }
+    .wa-preview {
+      position:absolute;
+      left:-18px;
+      bottom:-34px;
+      width:min(310px,88%);
+      padding:12px;
+      background:var(--paper);
+      color:var(--ink);
+      border:1px solid var(--line);
+      border-radius:12px;
+      box-shadow:var(--shadow-sm);
+      transform:rotate(-1.5deg);
+      z-index:3;
+    }
+    .wa-msg { position:relative; max-width:86%; padding:8px 10px; border-radius:8px; font-size:11.5px; line-height:1.35; }
+    .wa-msg.in { background:var(--paper-warm); margin-right:auto; }
+    .wa-msg.out { background:#DCF8C6; margin-left:auto; }
+    .wa-msg.in::after,.wa-msg.out::after { content:""; position:absolute; bottom:0; width:8px; height:8px; }
+    .wa-msg.in::after { left:-4px; background:var(--paper-warm); clip-path:polygon(100% 0,100% 100%,0 100%); }
+    .wa-msg.out::after { right:-4px; background:#DCF8C6; clip-path:polygon(0 0,100% 100%,0 100%); }
+    .wa-meta { margin-top:8px; color:var(--muted); font-size:10.5px; text-align:center; }
+    .marquee { overflow:hidden; background:var(--gold); color:var(--gold-ink); height:42px; display:flex; align-items:center; }
+    .marquee-track { display:flex; width:max-content; align-items:center; animation:marquee 22s linear infinite; font-size:12px; line-height:1; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+    .marquee:hover .marquee-track { animation-play-state:paused; }
+    .marquee-track span { flex:none; padding:0 18px; }
+    @keyframes marquee { to { transform:translateX(-50%); } }
+    .members { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0; }
+    .members .av { width:28px; height:28px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; margin-left:-8px; border:2px solid var(--paper); color:var(--paper); font-size:9px; font-weight:700; }
+    .members .av:first-child { margin-left:0; background:var(--brand); }
+    .members .av:nth-child(2) { background:var(--gold); color:var(--gold-ink); }
+    .members .av:nth-child(3) { background:var(--plum); }
+    .members .av:nth-child(4) { background:var(--brand-hover); }
+    .members p { margin:0 0 0 10px; color:rgba(255,255,255,.72); font-size:14px; }
+    .members p strong { color:var(--paper); font-weight:600; }
+    @media (hover:hover) {
+      .hero-tile:hover { transform:translateY(-2px); }
+    }
+    @media (max-width:1024px) {
+      .hero-layout { grid-template-columns:1fr !important; }
+      .hero-left,.hero-bento { grid-column:auto !important; }
+      .hero-section-inner { padding-top:64px !important; padding-bottom:64px !important; }
+    }
+    @media (max-width:560px) {
+      .hero-grid { grid-template-columns:1fr; }
+      .primary-cta,.secondary-cta { width:100%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .hero-ready .hero-left > *,
+      .hero-ready .hero-bento,
+      .reveal,
+      .peek-in {
+        opacity:1 !important;
+        transform:none !important;
+        transition:none !important;
+      }
+      .marquee-track { animation:none !important; }
+    }
+    @media (min-width:1024px) {
+      .hero-trust { justify-content:flex-start; }
+    }
+    .trust-card {
+      background:var(--paper) !important;
+      border-top:1px solid var(--line) !important;
+      border-bottom:1px solid var(--line) !important;
+      border-left:0 !important;
+      border-right:0 !important;
+      border-radius:0 !important;
+      box-shadow:none !important;
+      padding:22px 0;
+    }
+    .trust-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .trust-item { display:flex; align-items:flex-start; gap:14px; padding:0 22px; }
+    .trust-item + .trust-item { border-left:1px solid var(--line); }
+    .trust-icon { width:36px; height:36px; border-radius:999px; background:var(--surface-tint) !important; display:flex; align-items:center; justify-content:center; flex:none; }
+    .trust-icon i { font-size:18px; color:var(--brand) !important; }
+    .trust-icon.gold i { color:var(--gold) !important; }
+    .trust-item h3 { color:var(--ink) !important; font-size:14px; font-weight:600; line-height:1.35; }
+    .trust-item p { color:var(--muted) !important; font-size:13px; line-height:1.5; margin-top:4px; }
+    .catalog-eyebrow { display:flex; align-items:center; gap:10px; color:var(--brand) !important; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; }
+    .catalog-eyebrow::before { content:""; width:20px; height:2px; background:var(--gold); flex:none; }
+    .catalog-title { color:var(--ink) !important; font-size:clamp(28px,3.2vw,40px); line-height:1.1; letter-spacing:-0.02em; font-weight:700 !important; }
+    .catalog-description { color:var(--muted) !important; font-size:15px; max-width:60ch; line-height:1.6; }
+    .pickup-urgency { display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--muted) !important; font-size:13px; }
+    .pickup-dot { width:8px; height:8px; border-radius:999px; background:#22C55E; animation:pickup-pulse 1.8s ease-in-out infinite; }
+    @keyframes pickup-pulse { 50% { box-shadow:0 0 0 4px rgba(34,197,94,.18); } }
+    .catalog-count { color:var(--muted) !important; font-size:13px; background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; padding:0 !important; }
+    .filter-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; }
+    .filter-row::-webkit-scrollbar { display:none; }
+    .filter-btn { height:44px; padding:0 18px; border-radius:999px !important; font-size:13.5px; font-weight:600; box-shadow:none !important; white-space:nowrap; scroll-snap-align:start; }
+    .filter-btn.bg-royal { background:var(--brand) !important; color:var(--paper) !important; border:1px solid var(--brand) !important; }
+    .filter-btn.bg-white { background:var(--paper) !important; color:var(--ink-2) !important; border:1px solid var(--line) !important; }
+    .filter-btn.bg-white:hover { color:var(--brand) !important; border-color:var(--brand) !important; }
+    .product-card { background:var(--paper) !important; border:1px solid var(--line) !important; border-radius:14px; box-shadow:none !important; overflow:hidden; transition:transform .18s ease,box-shadow .18s ease; }
+    .product-image { aspect-ratio:1/1; background:var(--surface-tint) !important; overflow:hidden; }
+    .product-image img { width:100%; height:100%; object-fit:cover; }
+    .product-image .product-image-alt { position:absolute; inset:0; opacity:0; transform:scale(1); transition:opacity .2s ease,transform .2s ease; }
+    .quick-view { position:absolute; left:10px; bottom:10px; opacity:0; transform:translateY(8px); transition:opacity .2s ease,transform .2s ease; height:32px; padding:0 12px; border-radius:999px; background:var(--paper); color:var(--ink); border:1px solid var(--line); font-size:12px; font-weight:600; }
+    .product-card-body { padding:16px; }
+    .product-category { color:var(--brand) !important; font-size:10.5px; line-height:1.2; letter-spacing:.1em; text-transform:uppercase; font-weight:600; }
+    .product-title { color:var(--ink) !important; font-size:15.5px; line-height:1.35; min-height:2.7em; font-weight:600; }
+    .product-price { color:var(--ink) !important; font-size:15px; font-weight:600; }
+    .product-badge { border-radius:6px; padding:4px 8px; background:var(--gold) !important; color:var(--gold-ink) !important; font-size:10.5px; font-weight:700; text-transform:uppercase; }
+    .add-to-bag { width:100%; height:44px; border-radius:10px; background:var(--brand) !important; color:var(--paper) !important; border:0; box-shadow:none !important; font-size:14px; font-weight:600; }
+    .add-to-bag:hover { background:var(--brand-hover) !important; }
+    .add-to-bag:active { transform:translateY(1px); }
+    .add-to-bag i { color:currentColor !important; }
+    @media (hover:hover) {
+      .product-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-sm) !important; }
+      .product-card:hover .product-image-alt { opacity:1; transform:scale(1.06); }
+      .product-card:hover .quick-view { opacity:1; transform:translateY(0); }
+    }
+    @media (max-width:640px) {
+      .filter-row { flex-wrap:nowrap; }
+      .add-to-bag { min-height:44px; }
+      .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px !important; }
+      .product-card-body { padding:12px !important; }
+      .product-title { font-size:14px !important; }
+      .product-price { font-size:14px !important; }
+      .catalog-title { font-size:28px !important; }
+      .hero-actions { gap:12px !important; }
+      .hero-actions { flex-direction:column !important; }
+      .primary-cta,.secondary-cta { width:100% !important; }
+      .wa-preview { display:none; }
+    }
+    @media (max-width:400px) {
+      .product-grid { grid-template-columns:1fr !important; }
+      .hero-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:860px) {
+      .trust-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .trust-item { padding:22px; }
+      .trust-item + .trust-item { border-left:0; }
+      .trust-item:nth-child(3),.trust-item:nth-child(4) { border-top:1px solid var(--line); }
+      .trust-item:nth-child(even) { border-left:1px solid var(--line); }
+    }
+    @media (max-width:520px) {
+      .trust-grid { grid-template-columns:1fr; }
+      .trust-item { padding:16px 22px; }
+      .trust-item:nth-child(even) { border-left:0; }
+      .trust-item + .trust-item { border-top:1px solid var(--line); }
+    }
+    .footer-surface,.cart-header { background:var(--plum-deep) !important; }
+    .cart-overlay { background:var(--ink) !important; opacity:.62; }
+    .cart-drawer { background:var(--paper) !important; border-left:1px solid var(--line) !important; box-shadow:none !important; }
+    .toast-banner { background:var(--plum-deep) !important; box-shadow:none !important; }
+    .drawer-header { background:var(--paper) !important; color:var(--ink) !important; border-bottom:1px solid var(--line) !important; }
+    .drawer-close { width:44px; height:44px; border-radius:8px; background:transparent !important; color:var(--ink) !important; }
+    .drawer-close:hover { background:var(--paper-warm) !important; }
+    .drawer-item { background:var(--paper) !important; border:1px solid var(--line) !important; border-radius:10px; }
+    .drawer-thumb { width:64px; height:64px; border-radius:8px; background:var(--surface-tint) !important; object-fit:cover; }
+    .drawer-title { color:var(--ink) !important; font-size:14px; font-weight:600; }
+    .drawer-unit-price { color:var(--muted) !important; font-size:12.5px; }
+    .drawer-stepper { display:flex; align-items:center; gap:6px; }
+    .drawer-stepper button { width:44px; height:44px; border:1px solid var(--line) !important; border-radius:8px; background:var(--paper) !important; color:var(--ink) !important; }
+    .drawer-remove { color:var(--muted) !important; font-size:12.5px; }
+    .drawer-remove:hover { color:var(--brand) !important; }
+    .drawer-empty-text { color:var(--muted) !important; font-size:14px; }
+    .drawer-empty-icon { width:64px; height:64px; color:var(--muted) !important; }
+    .drawer-browse { height:44px; border:1px solid var(--line) !important; border-radius:10px; background:transparent !important; color:var(--ink) !important; }
+    .drawer-browse:hover { background:var(--paper-warm) !important; }
+    .drawer-footer { position:sticky; bottom:0; background:var(--paper) !important; border-top:1px solid var(--line) !important; }
+    .drawer-subtotal { color:var(--ink) !important; font-size:15px; font-weight:600; }
+    .checkout-button { height:48px; border-radius:10px; background:var(--gold) !important; color:var(--gold-ink) !important; box-shadow:none !important; }
+    .checkout-button:hover { background:var(--gold-hover) !important; }
+    .mobile-orderbar { position:fixed; left:0; right:0; bottom:0; z-index:45; display:none; min-height:56px; padding:8px 16px env(safe-area-inset-bottom); background:var(--paper); border-top:1px solid var(--line); align-items:center; justify-content:space-between; gap:12px; visibility:hidden; opacity:0; transform:translateY(100%); transition:opacity .2s ease,transform .2s ease; }
+    .mobile-orderbar > div { display:flex; flex-direction:column; }
+    .mob-count { color:var(--muted); font-size:11.5px; }
+    .mob-total { color:var(--ink); font-size:15px; }
+    .mobile-orderbar .wa-btn { height:44px; padding:0 18px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:var(--gold); color:var(--gold-ink); font-size:13.5px; font-weight:700; }
+    .fly-image { position:fixed; z-index:100; width:48px; height:48px; border-radius:10px; object-fit:cover; pointer-events:none; box-shadow:var(--shadow-sm); transition:transform .45s cubic-bezier(.2,.7,.3,1),opacity .45s ease; }
+    .bag-pulse { animation:bag-pulse .45s ease; }
+    @keyframes bag-pulse { 0%,100% { transform:scale(1); box-shadow:none; } 50% { transform:scale(1.35); box-shadow:0 0 0 1px var(--gold); } }
+    .toast-undo { color:var(--gold); font-weight:700; margin-left:8px; }
+    .quick-modal { position:fixed; inset:0; z-index:70; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(26,22,37,.62); }
+    .quick-modal.open { display:flex; }
+    .quick-modal-card { width:min(460px,100%); background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .quick-modal-card img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; background:var(--surface-tint); }
+    .quick-modal-title { color:var(--ink); font-size:20px; font-weight:700; margin-top:12px; }
+    .quick-modal-description { color:var(--muted); font-size:14px; line-height:1.5; margin-top:6px; }
+    .quick-modal-actions { display:flex; gap:10px; margin-top:14px; }
+    .quick-modal-actions a,.quick-modal-actions button { height:44px; padding:0 16px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:13.5px; font-weight:600; }
+    .quick-modal-order { background:var(--gold); color:var(--gold-ink); flex:1; }
+    .quick-modal-close { border:1px solid var(--line); background:var(--paper); color:var(--ink); }
+    .footer-surface { padding-top:56px !important; padding-bottom:56px !important; }
+    .footer-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:32px; }
+    .footer-brand { grid-column:span 5; }
+    .footer-links { grid-column:span 3; }
+    .footer-contact { grid-column:span 4; }
+    .footer-logo-mark { width:44px; height:44px; border-radius:10px; background:var(--brand) !important; border:0 !important; }
+    .footer-logo-mark i { color:var(--gold) !important; }
+    .footer-wordmark { color:var(--paper) !important; font-weight:700 !important; }
+    .footer-tagline { color:rgba(255,255,255,.55) !important; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; }
+    .footer-heading { color:rgba(255,255,255,.55) !important; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+    .footer-link { color:rgba(255,255,255,.78) !important; font-size:13.5px; line-height:2; min-height:44px; display:flex; align-items:center; }
+    .footer-link:hover { color:var(--gold) !important; }
+    .footer-copy { color:rgba(255,255,255,.78) !important; font-size:14px; line-height:1.6; }
+    .footer-contact-line { color:rgba(255,255,255,.78) !important; font-size:14px; line-height:1.6; }
+    .footer-contact-line i { color:var(--gold) !important; opacity:.9; font-size:14px; }
+    .footer-phone { color:var(--paper) !important; font-weight:600; }
+    .footer-whatsapp { height:44px; border-radius:10px; background:var(--gold) !important; color:var(--gold-ink) !important; box-shadow:none !important; }
+    .footer-whatsapp:hover { background:var(--gold-hover) !important; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.1); padding-top:20px; color:rgba(255,255,255,.55) !important; font-size:12.5px; }
+    .footer-bottom-right { color:rgba(255,255,255,.5) !important; font-size:12px; }
+    @media (max-width:860px) {
+      .footer-grid { grid-template-columns:1fr; gap:28px; }
+      .footer-brand,.footer-links,.footer-contact { grid-column:auto; }
+      .footer-surface { padding-top:40px !important; padding-bottom:40px !important; }
+    }
+
+    .bg-royal,.bg-royal-light { background-color:var(--brand) !important; }
+    .bg-royal-deep { background-color:var(--plum-deep) !important; }
+    .bg-lavender-bg { background-color:var(--surface-tint) !important; }
+    .bg-lavender-card { background-color:var(--paper-warm) !important; }
+    .bg-sun,.bg-sun-dark { background-color:var(--gold) !important; }
+    .bg-white { background-color:var(--paper) !important; }
+    .bg-purple-100 { background-color:var(--surface-tint) !important; }
+    .bg-emerald-600,.bg-emerald-700 { background-color:var(--brand) !important; }
+    .hover\:bg-royal-light:hover,.hover\:bg-sun-dark:hover,.hover\:bg-emerald-700:hover { background-color:var(--brand-hover) !important; }
+    .hover\:bg-sun-dark:hover { background-color:var(--gold-hover) !important; }
+    .text-royal,.text-royal-light,.text-royal-deep { color:var(--brand) !important; }
+    .text-royal-deep { color:var(--plum-deep) !important; }
+    .text-sun,.text-amber-600,.text-amber-800 { color:var(--gold) !important; }
+    .text-slateInk,.text-slate-700,.text-slate-600 { color:var(--ink-2) !important; }
+    .text-slate-500 { color:var(--muted) !important; }
+    .text-purple-100,.text-purple-200,.text-purple-300 { color:var(--paper-warm) !important; }
+    .border-royal,.border-sun,.border-slate-200,.border-slate-300 { border-color:var(--line) !important; }
+    .border-sun { border-color:var(--gold) !important; }
+    .border-white\/10,.border-white\/20,.border-white\/30 { border-color:var(--line-dark) !important; }
+
+    .rounded-xs { border-radius:var(--r-xs) !important; }
+    .rounded-sm { border-radius:var(--r-sm) !important; }
+    .rounded-md,.rounded-2xl,.rounded-3xl { border-radius:var(--r-md) !important; }
+    .rounded-xl { border-radius:var(--r-sm) !important; }
+    .rounded-full { border-radius:var(--r-pill) !important; }
+    .filter-btn { border-radius:var(--r-pill) !important; }
+    .shadow-xs { box-shadow:var(--shadow-xs) !important; }
+    .shadow-soft-card,.shadow-royal-glow,.shadow-gold-glow,.shadow-lg,.shadow-2xl { box-shadow:none !important; }
+
+    .utility-bar {
+      position:static;
+      height:36px;
+      background:var(--ink) !important;
+      border:0 !important;
+      color:rgba(255,255,255,.72);
+      font-size:12px;
+    }
+    .utility-bar a { color:var(--gold) !important; font-weight:600; }
+    .utility-bar svg { width:14px; height:14px; opacity:.8; }
+    .site-header { height:76px; z-index:50 !important; background:var(--paper) !important; border-bottom:1px solid var(--line) !important; box-shadow:none !important; }
+    .site-header .header-inner { height:76px; }
+    .logo-mark { width:44px; height:44px; border-radius:10px; background:var(--brand) !important; box-shadow:none !important; border:0 !important; transform:none !important; }
+    .logo-mark img,.footer-logo-mark img { width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+    .logo-mark i { color:var(--gold) !important; font-size:24px !important; }
+    .logo-wordmark { color:var(--ink) !important; font-weight:700 !important; letter-spacing:-0.02em; }
+    .logo-wordmark span { color:var(--ink) !important; }
+    .logo-tagline { color:var(--muted) !important; font-size:10.5px !important; letter-spacing:.12em !important; font-weight:500 !important; }
+    .hero-eyebrow { color:var(--gold) !important; margin:0 auto; }
+    .hero-eyebrow::before { background:var(--gold); }
+    .desktop-nav { gap:28px; }
+    .desktop-nav a { color:var(--ink-2) !important; font-size:14px; font-weight:500; min-height:44px; display:flex; align-items:center; }
+    .desktop-nav a:hover { color:var(--brand) !important; }
+    .header-search { height:44px; background:var(--paper-warm) !important; border:1px solid var(--line) !important; border-radius:10px; }
+    .header-search input { height:44px; padding-top:0; padding-bottom:0; background:transparent !important; border:0 !important; border-radius:10px; font-size:14px; color:var(--ink) !important; }
+    .header-search input::placeholder { color:var(--muted) !important; opacity:1; }
+    .header-search i { color:var(--muted) !important; font-size:16px !important; }
+    .bag-button { height:44px; background:var(--brand) !important; border:0 !important; border-radius:10px; box-shadow:none !important; font-size:14px; }
+    .bag-button:hover { background:var(--brand-hover) !important; }
+    .bag-button:active { transform:translateY(1px); }
+    .bag-button i { color:var(--paper) !important; }
+    .bag-count { width:20px; height:20px; min-width:20px; display:inline-flex; align-items:center; justify-content:center; background:var(--gold) !important; color:var(--gold-ink) !important; border-radius:999px; font-size:12px; font-weight:700; padding:0 !important; }
+    button:active,.primary-cta:active,.secondary-cta:active,.add-to-bag:active,.bag-button:active { transform:translateY(1px); }
+    @media (max-width:860px) {
+      html { scroll-padding-top:88px; }
+      #catalog { scroll-margin-top:88px; }
+      .desktop-nav { display:none !important; }
+      .desktop-header-search { display:none !important; }
+      .mobile-menu-button { width:40px; height:40px; }
+      .mobile-search-row { display:block !important; }
+      .mobile-orderbar { display:flex; }
+      .mobile-orderbar.is-visible { visibility:visible; opacity:1; transform:none; }
+      body { padding-bottom:56px; }
+    }
+    .mobile-menu-link { min-height:44px; }
+    #mobileMenuDrawer { background:var(--paper) !important; border-top:1px solid var(--line); }
+  </style>
+</head>
+<body class="antialiased selection:bg-sun selection:text-royal-deep">
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <div class="utility-bar px-4 flex items-center">
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-4 whitespace-nowrap overflow-hidden">
+      <p class="font-medium flex items-center gap-2 overflow-hidden">
+        <span class="truncate">Sunyani walk-ins &amp; pick-up · Nationwide doorstep delivery</span>
+      </p>
+      <a href="https://wa.me/233543654176" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 shrink-0 transition-colors">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/>
+        </svg>
+        <span>Open 8:00 AM – 9:00 PM · 054 365 4176</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. STICKY NAVBAR -->
+  <header class="site-header sticky top-0 bg-white border-b border-royal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="header-inner flex items-center justify-between gap-3 sm:gap-6">
+
+        <!-- Bootstrap Icons Logo Badge -->
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div class="logo-mark flex items-center justify-center">
+            <img src="assets/images/logo.png" alt="Peace Butiq" class="logo-image" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
+            <i class="bi bi-bag-fill" aria-hidden="true" hidden></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="logo-wordmark font-display text-base sm:text-xl leading-none">
+              Peace <span>Butiq</span>
+            </span>
+            <span class="logo-tagline uppercase mt-1">
+              FASHION • STYLE • YOU
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav hidden lg:flex items-center text-sm">
+          <a href="#catalog" class="hover:text-royal transition-colors">Shop</a>
+          <a href="#categories" class="hover:text-royal transition-colors">Collections</a>
+          <a href="#trust-delivery" class="hover:text-royal transition-colors">Our Promise</a>
+          <a href="#contact" class="hover:text-royal transition-colors">Visit Us</a>
+        </nav>
+
+        <!-- Search & Bag Trigger -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Live Search Input (Desktop/Tablet) -->
+          <div class="header-search desktop-header-search relative hidden sm:block w-48 md:w-64">
+            <i class="bi bi-search absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="desktopSearchInput"
+              aria-label="Search products"
+              placeholder="Search dresses, tops, bags, fabrics..."
+              class="w-full pl-10 pr-4 focus:outline-none"
+            />
+          </div>
+
+          <!-- Shopping Bag Button -->
+          <button
+            id="navCartButton"
+            aria-label="Open Shopping Bag"
+            class="bag-button relative flex items-center gap-2 text-white font-bold px-3.5 sm:px-4 transition-all"
+          >
+            <i class="bi bi-bag text-base text-sun"></i>
+            <span>Bag</span>
+            <span id="navCartCount" class="bag-count">
+              0
+            </span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuButton"
+            aria-label="Toggle Menu"
+            aria-controls="mobileMenuDrawer"
+            aria-expanded="false"
+            class="mobile-menu-button lg:hidden p-2.5 rounded-sm bg-lavender-bg text-royal hover:bg-lavender-card transition-colors"
+          >
+            <i class="bi bi-list text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu & Search Drawer -->
+      <div id="mobileMenuDrawer" class="hidden lg:hidden pb-4 pt-2 border-t border-royal/10 space-y-3">
+        <div class="header-search mobile-search-row relative hidden">
+          <i class="bi bi-search absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="mobileSearchInput"
+            aria-label="Search products"
+            placeholder="Search dresses, tops, bags, fabrics..."
+            class="w-full pl-10 pr-4 focus:outline-none"
+          />
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+          <a href="#catalog" class="mobile-menu-link px-3 py-2.5 rounded-sm bg-lavender-bg text-royal-deep hover:bg-lavender-card flex items-center gap-2"><i class="bi bi-bag"></i> Shop</a>
+          <a href="#categories" class="mobile-menu-link px-3 py-2.5 rounded-sm bg-lavender-bg text-royal-deep hover:bg-lavender-card flex items-center gap-2"><i class="bi bi-grid"></i> Collections</a>
+          <a href="#trust-delivery" class="mobile-menu-link px-3 py-2.5 rounded-sm bg-lavender-bg text-royal-deep hover:bg-lavender-card flex items-center gap-2"><i class="bi bi-shield-check"></i> Our Promise</a>
+          <a href="#contact" class="mobile-menu-link px-3 py-2.5 rounded-sm bg-sun/25 text-royal-deep hover:bg-sun/40 flex items-center gap-2"><i class="bi bi-telephone"></i> Visit Us</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERO SECTION -->
+  <section class="hero hero-surface relative text-white overflow-hidden">
+
+    <div class="hero-section-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
+      <div class="hero-layout grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Copy -->
+        <div class="hero-left lg:col-span-7 text-center lg:text-left space-y-6">
+          <span class="catalog-eyebrow hero-eyebrow">PEACE BUTIQ • SUNYANI</span>
+          <h1 class="hero-headline font-display">
+            Timeless Style. <br class="hidden sm:block"/>
+            <span class="text-sun">Made for You.</span>
+          </h1>
+
+          <p class="hero-copy mx-auto lg:mx-0">
+            We deal in timeless, unique clothes, quality fabrics, and styles that last beyond trends. Choose Peace Butiq if you want to look good and feel confident every time you step out. Walk-ins and pick-up in Sunyani, with nationwide doorstep delivery across Ghana.
+          </p>
+
+          <!-- CTAs -->
+          <div class="hero-actions flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#catalog"
+              class="primary-cta w-full sm:w-auto font-bold text-sm sm:text-base active:scale-95 transition-all flex items-center justify-center gap-2"
+            >
+              <span>Shop Collection</span>
+              <i class="bi bi-arrow-down-right text-base"></i>
+            </a>
+            <a
+              href="https://wa.me/233543654176"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="secondary-cta w-full sm:w-auto font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2"
+            >
+              <i class="bi bi-chat-dots text-xl text-sun"></i>
+              <span>Order on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Category Showcase Grid -->
+        <div class="hero-bento lg:col-span-5">
+          <div class="hero-grid max-w-md mx-auto">
+            <!-- Gowns & Dresses -->
+            <div class="hero-tile transition-transform">
+              <div class="hero-tile-image">
+                <img src="assets/images/Satin Midi Dress.jpg" data-fallback alt="Gowns & Dresses" class="w-full h-full object-cover"/>
+              </div>
+              <p class="hero-tile-caption"><i class="bi bi-person-standing-dress"></i> Gowns &amp; Dresses</p>
+            </div>
+            <!-- Tops & Two-Piece Sets -->
+            <div class="hero-tile transition-transform">
+              <div class="hero-tile-image">
+                <img src="assets/images/Linen Two-Piece Set.jpg" data-fallback alt="Tops & Two-Piece Sets" class="w-full h-full object-cover"/>
+              </div>
+              <p class="hero-tile-caption"><i class="bi bi-person"></i> Tops &amp; Two-Piece Sets</p>
+            </div>
+            <!-- Bags & Accessories -->
+            <div class="hero-tile transition-transform">
+              <div class="hero-tile-image">
+                <img src="assets/images/blush-handbag.jpg" data-fallback alt="Bags & Accessories" class="w-full h-full object-cover"/>
+              </div>
+              <p class="hero-tile-caption"><i class="bi bi-bag"></i> Bags &amp; Accessories</p>
+            </div>
+            <!-- Fabrics & Custom Styles -->
+            <div class="hero-tile transition-transform">
+              <div class="hero-tile-image">
+                <img src="assets/images/Premium Cotton Fabric (3 Yards).jpg" data-fallback alt="Fabrics & Custom Styles" class="w-full h-full object-cover"/>
+              </div>
+              <p class="hero-tile-caption"><i class="bi bi-scissors"></i> Fabrics &amp; Custom Styles</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Fashion</span><span>•</span><span>Style</span><span>•</span>
+      <span>Bags &amp; Accessories</span><span>•</span><span>Sunyani Walk-Ins</span><span>•</span>
+      <span>Fashion</span><span>•</span><span>Style</span><span>•</span>
+      <span>Bags &amp; Accessories</span><span>•</span><span>Sunyani Walk-Ins</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- 4. TRUST STRIP (4 QUICK-VALUE BADGES) -->
+  <section id="trust-delivery" class="relative z-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="trust-card trust-grid">
+
+      <div class="trust-item reveal" style="--reveal-delay:0ms">
+        <div class="trust-icon">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <div>
+          <h3>Timeless Quality</h3>
+          <p>Unique designs and fabrics that last beyond trends.</p>
+        </div>
+      </div>
+
+      <div class="trust-item reveal" style="--reveal-delay:80ms">
+        <div class="trust-icon gold">
+          <i class="bi bi-tag"></i>
+        </div>
+        <div>
+          <h3>Sunyani Walk-Ins &amp; Pick-Up</h3>
+          <p>Visit or pick up in Sunyani, 8:00 AM – 9:00 PM.</p>
+        </div>
+      </div>
+
+      <div class="trust-item reveal" style="--reveal-delay:160ms">
+        <div class="trust-icon">
+          <i class="bi bi-geo-alt"></i>
+        </div>
+        <div>
+          <h3>Nationwide Delivery</h3>
+          <p>Safe doorstep delivery across Ghana.</p>
+        </div>
+      </div>
+
+      <div class="trust-item reveal" style="--reveal-delay:240ms">
+        <div class="trust-icon gold">
+          <i class="bi bi-truck"></i>
+        </div>
+        <div>
+          <h3>Personal Styling on WhatsApp</h3>
+          <p>Quick replies on fit, fabric, and availability.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE CATALOG -->
+  <section id="catalog" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div id="categories" class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="catalog-eyebrow">CURATED FOR YOU</span>
+        <h2 class="catalog-title font-display mt-1">
+          Explore Our Peace Butiq Collection
+        </h2>
+        <p class="catalog-description mt-1.5">
+          Timeless clothes, quality fabrics, unique designs, and statement accessories. Add multiple items to your bag and check out directly on WhatsApp.
+        </p>
+        <p class="pickup-urgency"><span class="pickup-dot"></span><span id="pickupUrgency">Open 8:00 AM – 9:00 PM · Sunyani walk-ins &amp; pick-up</span></p>
+      </div>
+      <span id="catalogCountBadge" class="catalog-count self-start md:self-end">
+        Showing 12 items
+      </span>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="filter-row reveal pb-3 mb-8" role="tablist" aria-label="Product Categories">
+      <button data-category="all" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-royal text-white shadow-royal-glow border border-royal">
+        All Items
+      </button>
+      <button data-category="gowns" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 hover:text-royal border border-slate-200 hover:border-royal flex items-center gap-1.5">
+        <i class="bi bi-person-standing-dress"></i> Gowns &amp; Dresses
+      </button>
+      <button data-category="tops" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 hover:text-royal border border-slate-200 hover:border-royal flex items-center gap-1.5">
+        <i class="bi bi-person"></i> Tops &amp; Two-Piece Sets
+      </button>
+      <button data-category="bags" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 hover:text-royal border border-slate-200 hover:border-royal flex items-center gap-1.5">
+        <i class="bi bi-bag"></i> Bags &amp; Accessories
+      </button>
+      <button data-category="fabrics" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 hover:text-royal border border-slate-200 hover:border-royal flex items-center gap-1.5">
+        <i class="bi bi-scissors"></i> Fabrics &amp; Custom Styles
+      </button>
+    </div>
+
+    <!-- Replace manually: MagSafe case (currently phone screen); Fast charger (coiled cable) -->
+    <div id="productGrid" class="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Populated by JavaScript -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyCatalogState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-royal/15">
+      <div class="w-14 h-14 rounded-md bg-lavender-bg text-royal flex items-center justify-center mx-auto mb-4">
+        <i class="bi bi-search text-2xl"></i>
+      </div>
+      <h3 class="font-display text-xl font-bold text-slateInk">No matching items found</h3>
+      <p class="text-slate-500 text-sm mt-1">Try another search or reset your category filter.</p>
+      <button id="resetFiltersButton" class="mt-5 px-6 py-2.5 rounded-sm bg-royal text-white text-xs font-bold hover:bg-royal-light transition-colors">
+        Show All Items
+      </button>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer id="contact" class="footer-surface bg-royal-deep text-white px-4 sm:px-6 lg:px-8 mt-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="footer-grid reveal pb-12 border-b border-white/10">
+
+        <!-- Brand Info -->
+        <div class="footer-brand space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="footer-logo-mark flex items-center justify-center">
+              <img src="assets/images/logo.png" alt="Peace Butiq" class="logo-image" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
+              <i class="bi bi-bag text-xl" hidden></i>
+            </div>
+            <div>
+              <h3 class="footer-wordmark font-display text-xl">Peace Butiq</h3>
+              <p class="footer-tagline">FASHION • STYLE • YOU</p>
+            </div>
+          </div>
+          <p class="footer-copy max-w-sm">
+            We deal in timeless and unique clothes, quality fabrics, and styles that last beyond trends. Look good and feel confident every time you step out. Walk-ins and pick-up in Sunyani, with nationwide doorstep delivery across Ghana.
+          </p>
+          <p class="footer-copy">Handle: <span class="font-semibold text-white">~PRACEBUTIQ · Open daily 8:00 AM – 9:00 PM</span></p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links space-y-3">
+          <h4 class="footer-heading font-display">QUICK LINKS</h4>
+          <ul class="space-y-0">
+            <li><a href="#catalog" class="footer-link transition-colors">Shop All</a></li>
+            <li><button data-category-link="gowns" class="footer-link transition-colors">Gowns &amp; Dresses</button></li>
+            <li><button data-category-link="tops" class="footer-link transition-colors">Tops &amp; Two-Piece Sets</button></li>
+            <li><button data-category-link="bags" class="footer-link transition-colors">Bags &amp; Accessories</button></li>
+            <li><button data-category-link="fabrics" class="footer-link transition-colors">Fabrics &amp; Custom Styles</button></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Location -->
+        <div class="footer-contact space-y-3">
+          <h4 class="footer-heading font-display">CONTACT &amp; LOCATION</h4>
+          <div class="space-y-3">
+            <p class="footer-contact-line flex items-start gap-2.5">
+              <i class="bi bi-geo-alt shrink-0 mt-0.5"></i>
+              <span><strong>Sunyani, Ghana</strong><br/>Walk-ins, pick-up &amp; nationwide delivery</span>
+            </p>
+            <p class="footer-contact-line flex items-center gap-2.5">
+              <i class="bi bi-clock shrink-0"></i>
+              <span>8:00 AM – 9:00 PM</span>
+            </p>
+            <p class="footer-contact-line flex items-center gap-2.5">
+              <i class="bi bi-telephone shrink-0"></i>
+              <a href="tel:+233543654176" title="+233 54 365 4176" class="footer-phone hover:text-sun transition-colors">054 365 4176</a>
+            </p>
+            <a
+              href="https://wa.me/233543654176"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-whatsapp inline-flex items-center justify-center gap-2 px-5 font-bold text-sm transition-colors mt-1"
+            >
+              <i class="bi bi-chat-dots text-base"></i>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p>© 2026 Peace Butiq. All rights reserved.</p>
+        <p class="footer-bottom-right">Sunyani, Ghana · Fashion • Style • You</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. SLIDE-OUT SHOPPING BAG DRAWER -->
+  <div id="cartOverlay" class="cart-overlay fixed inset-0 bg-slate-900/60 z-50 hidden transition-opacity"></div>
+
+  <aside id="cartDrawer" aria-label="Shopping Bag Drawer" class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-white text-slateInk z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+
+    <!-- Header -->
+    <div class="drawer-header px-6 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i class="bi bi-bag text-xl"></i>
+        <div>
+          <h3 class="font-display text-lg font-bold leading-none">Your Bag</h3>
+          <p class="text-[11px] text-slate-500 mt-1"><span id="drawerHeaderCount">0</span> items</p>
+        </div>
+      </div>
+      <button id="closeCartButton" aria-label="Close Bag" class="drawer-close flex items-center justify-center transition-colors">
+        <i class="bi bi-x-lg text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+      <div id="cartItemsContainer" class="space-y-3"></div>
+
+      <!-- Empty Cart State -->
+      <div id="emptyCartMessage" class="text-center py-12 space-y-3">
+        <svg class="drawer-empty-icon mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M6 8h12l-1 12H7L6 8Z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <h4 class="drawer-empty-text font-display text-lg font-bold">Your bag is empty</h4>
+        <button id="browseCatalogButton" class="drawer-browse mt-2 px-5 font-bold text-sm">
+          Browse Collection
+        </button>
+      </div>
+
+      <!-- Checkout Form -->
+      <div id="checkoutDetailsSection" class="hidden pt-5 border-t border-slate-200 space-y-4">
+        <h4 class="font-bold text-xs uppercase tracking-wider text-royal">Fulfillment &amp; Customer Info</h4>
+
+        <!-- Fulfillment Toggle -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="cursor-pointer">
+            <input type="radio" name="fulfillment" value="Sunyani Pick-Up / Walk-In" checked class="peer sr-only" />
+            <div class="p-3 rounded-sm border border-slate-200 peer-checked:border-royal peer-checked:bg-lavender-bg transition-all text-center">
+              <p class="text-xs font-bold text-slateInk flex items-center justify-center gap-1.5"><i class="bi bi-geo-alt"></i> Sunyani</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Pick-Up / Walk-In</p>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="fulfillment" value="Nationwide Doorstep Delivery" class="peer sr-only" />
+            <div class="p-3 rounded-sm border border-slate-200 peer-checked:border-royal peer-checked:bg-lavender-bg transition-all text-center">
+              <p class="text-xs font-bold text-slateInk flex items-center justify-center gap-1.5"><i class="bi bi-truck"></i> Nationwide</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Doorstep Delivery</p>
+            </div>
+          </label>
+        </div>
+
+        <div>
+          <label for="customerName" class="block text-xs font-semibold text-slate-700 mb-1">Your Full Name *</label>
+          <input type="text" id="customerName" placeholder="e.g. Kwame Boateng" class="w-full px-3.5 py-2.5 rounded-sm border border-slate-300 focus:border-royal focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label for="customerPhone" class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+          <input type="tel" id="customerPhone" placeholder="e.g. 054 123 4567" class="w-full px-3.5 py-2.5 rounded-sm border border-slate-300 focus:border-royal focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label for="customerLocation" class="block text-xs font-semibold text-slate-700 mb-1">Location / Delivery Address *</label>
+          <input type="text" id="customerLocation" placeholder="e.g. Sunyani or delivery address" class="w-full px-3.5 py-2.5 rounded-sm border border-slate-300 focus:border-royal focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label for="customerPreferredTime" class="block text-xs font-semibold text-slate-700 mb-1">Preferred Time *</label>
+          <input type="text" id="customerPreferredTime" placeholder="e.g. 10:00 AM" class="w-full px-3.5 py-2.5 rounded-sm border border-slate-300 focus:border-royal focus:outline-none text-sm" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="cartFooter" class="drawer-footer hidden p-6 space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-600">
+          <span>Subtotal (<span id="drawerItemCount">0</span> items)</span>
+          <span id="drawerSubtotal" class="drawer-subtotal">GH₵0.00</span>
+        </div>
+        <div class="flex justify-between text-xs text-slate-500">
+          <span>Delivery</span>
+          <span id="deliveryNote">Sunyani Pick-Up / Walk-In</span>
+        </div>
+      </div>
+
+      <button
+        id="checkoutButton"
+        class="checkout-button w-full px-5 font-bold text-sm transition-all flex items-center justify-center gap-2"
+      >
+        <i class="bi bi-chat-dots text-xl"></i>
+        <span>Checkout on WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-royal-deep text-white border border-sun/50 px-5 py-3 rounded-xs shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    <span class="w-2.5 h-2.5 rounded-xs bg-sun"></span>
+    <span id="toastMessage">Added to your bag!</span>
+    <button id="toastUndo" class="toast-undo hidden" type="button">Undo</button>
+  </div>
+
+  <div class="mobile-orderbar">
+    <div><span class="mob-count">0 items</span><strong class="mob-total">GH₵0.00</strong></div>
+    <a class="wa-btn" href="https://wa.me/233543654176" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+
+  <div id="quickViewModal" class="quick-modal" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle">
+    <div class="quick-modal-card">
+      <img id="quickViewImage" alt="" />
+      <h3 id="quickViewTitle" class="quick-modal-title"></h3>
+      <p id="quickViewDescription" class="quick-modal-description"></p>
+      <div class="quick-modal-actions">
+        <a id="quickViewOrder" class="quick-modal-order" target="_blank" rel="noopener">Order this on WhatsApp</a>
+        <button id="quickViewClose" class="quick-modal-close" type="button" aria-label="Close quick view">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
